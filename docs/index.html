@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What is one share of Square Pharma worth?</title>
+<meta name="description" content="An interactive discounted cash flow valuation of Square Pharmaceuticals, Dhaka Stock Exchange.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect y='9' width='15' height='14' rx='2' fill='%23007F66'/%3E%3Crect x='17' y='9' width='15' height='14' rx='2' fill='%23C27A12'/%3E%3C/svg%3E">
+<style>
+@font-face { font-family: Anek; src: url(fonts/anek-latin.woff2) format("woff2"); font-weight: 100 800; font-stretch: 75% 125%; font-display: swap; }
+@font-face { font-family: "Anek Taka"; src: url(fonts/anek-taka-400.woff2) format("woff2"); font-weight: 400; unicode-range: U+09F3; }
+@font-face { font-family: "Anek Taka"; src: url(fonts/anek-taka-600.woff2) format("woff2"); font-weight: 600; unicode-range: U+09F3; }
+:root {
+  color-scheme: light dark;
+  --ground: #fff; --panel: #ebf2f0; --rule: #c6d5d1; --ink: #10302a; --soft: #4a655f;
+  --forecast: #007f66; --later: #3db892; --owned: #c27a12; --link: #00664f;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #10211e; --panel: #182e2a; --rule: #35504a; --ink: #e8f2ef; --soft: #a5bdb7;
+    --forecast: #007d63; --later: #26b791; --owned: #cb8b1c; --link: #6fd3b8;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 400 1.125rem/1.55 Anek, "Anek Taka", system-ui, sans-serif; }
+.wrap { max-width: 66rem; margin: 0 auto; padding: 0 1.5rem; }
+a { color: var(--link); text-underline-offset: .18em; }
+:focus-visible { outline: 3px solid var(--owned); outline-offset: 3px; border-radius: 2px; }
+h1, h2 { font-stretch: 112%; font-weight: 650; line-height: 1.12; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2rem, 1.2rem + 3.4vw, 3.4rem); max-width: 17ch; letter-spacing: -.015em; }
+h2 { font-size: clamp(1.45rem, 1.2rem + 1vw, 1.9rem); }
+p { margin: 0; max-width: 68ch; }
+header.wrap { padding-top: 3rem; padding-bottom: 1.25rem; }
+header p { margin-top: 1rem; }
+
+/* The bar: one share, drawn to scale in taka */
+.share { position: sticky; top: 0; z-index: 2; background: var(--ground); border-bottom: 1px solid var(--rule); padding: .8rem 0 .7rem; }
+.answer { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .8rem; min-height: 2.6rem; }
+.answer output { font-size: clamp(1.9rem, 1.5rem + 1.6vw, 2.7rem); font-weight: 650; font-stretch: 112%; line-height: 1.1; }
+.answer span { color: var(--soft); }
+.track { position: relative; height: 3.4rem; margin-top: .5rem; background: var(--panel); }
+.seg { position: absolute; top: 0; bottom: 0; transition: left .18s ease-out, width .18s ease-out; overflow: hidden; display: flex; align-items: center; justify-content: center; font-weight: 600; white-space: nowrap; }
+.seg.forecast { background: var(--forecast); color: #fff; }
+.seg.later { background: var(--later); color: #06251d; }
+.seg.owned { background: var(--owned); color: #1f1300; }
+.seg:last-of-type { border-radius: 0 4px 4px 0; }
+.price { position: absolute; top: -.35rem; bottom: -.35rem; width: 0; border-left: 3px solid var(--ink); box-shadow: 0 0 0 1px var(--ground); transition: left .18s ease-out; }
+.scale { position: relative; height: 1.7rem; font-size: .95rem; color: var(--soft); }
+.scale span { position: absolute; top: .35rem; transform: translateX(-50%); }
+.scale span:first-child { transform: none; }
+.scale .tag { color: var(--ink); font-weight: 600; background: var(--ground); padding: 0 .4rem; z-index: 1; white-space: nowrap; transition: left .18s ease-out; }
+.key { display: flex; flex-wrap: wrap; gap: .1rem 1.4rem; list-style: none; margin: .3rem 0 0; padding: 0; font-size: 1rem; }
+.key i { display: inline-block; width: .8em; height: .8em; margin-right: .45em; border-radius: 2px; }
+
+/* Controls */
+.wrap.bench { padding-top: 1.6rem; }
+.presets { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-bottom: 1.6rem; }
+.presets span { margin-right: .3rem; }
+button { font: inherit; font-weight: 600; color: var(--ink); background: transparent; border: 1.5px solid var(--rule); border-radius: 4px; padding: .3rem .95rem; min-height: 2.75rem; cursor: pointer; }
+button:hover { border-color: var(--ink); }
+button[aria-pressed=true] { background: var(--ink); border-color: var(--ink); color: var(--ground); }
+.controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 25rem), 1fr)); gap: 1.7rem 3.5rem; }
+.control label { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; font-weight: 600; }
+.control output { font-size: 1.35rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.control input { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 2.2rem; margin: 0; background: transparent; cursor: pointer; }
+.control input::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(to right, var(--ink) var(--fill), var(--rule) var(--fill)); }
+.control input::-moz-range-track { height: 6px; border-radius: 3px; background: var(--rule); }
+.control input::-moz-range-progress { height: 6px; border-radius: 3px; background: var(--ink); }
+.control input::-webkit-slider-thumb { -webkit-appearance: none; width: 1.5rem; height: 1.5rem; margin-top: calc(3px - .75rem); border-radius: 50%; background: var(--ink); border: 3px solid var(--ground); box-shadow: 0 0 0 1.5px var(--ink); }
+.control input::-moz-range-thumb { width: 1.2rem; height: 1.2rem; border-radius: 50%; background: var(--ink); border: 3px solid var(--ground); box-shadow: 0 0 0 1.5px var(--ink); }
+.control small { display: block; font-size: 1rem; line-height: 1.4; color: var(--soft); }
+
+section { padding: 3.6rem 0 0; }
+section > p { margin-top: .9rem; }
+section > .scroll { margin-top: 1rem; }
+.asks { margin: 1.2rem 0 0; padding: 0; list-style: none; max-width: 68ch; }
+.asks li { padding: .75rem 0; border-top: 1px solid var(--rule); }
+.asks li:last-child { border-bottom: 1px solid var(--rule); }
+
+/* Yearly chart */
+.years { position: relative; margin-top: 1.4rem; }
+.years svg { display: block; width: 100%; height: auto; overflow: visible; }
+.years text { fill: var(--soft); font-size: 15px; }
+.years .val { fill: var(--ink); font-weight: 600; }
+.years .hit { fill: transparent; }
+.years g:hover .hit, .years g:focus .hit { fill: var(--ink); fill-opacity: .06; }
+.years g:focus { outline: none; }
+.tip { position: absolute; top: 0; transform: translateX(-50%); background: var(--ink); color: var(--ground); padding: .5rem .8rem; border-radius: 4px; font-size: 1rem; line-height: 1.4; pointer-events: none; width: max-content; max-width: 15rem; }
+.tip b { display: block; }
+details { margin-top: 1rem; }
+summary { cursor: pointer; font-weight: 600; padding: .5rem 0; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; font-size: 1.05rem; }
+th, td { text-align: right; padding: .45rem .7rem; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; padding-left: 0; }
+thead th { font-weight: 600; color: var(--soft); }
+
+ol.steps { margin: 1.3rem 0 0; padding-left: 1.6rem; max-width: 68ch; }
+ol.steps li { padding: 0 0 1rem .4rem; }
+ol.steps li::marker { font-weight: 650; color: var(--link); }
+.facts td { white-space: normal; vertical-align: top; text-align: left; }
+.facts th { text-align: left; }
+.facts td:nth-child(2) { white-space: nowrap; font-weight: 600; }
+.limits { margin: 1rem 0 0; padding-left: 1.2rem; max-width: 68ch; }
+.limits li { margin-bottom: .6rem; }
+footer { margin-top: 4rem; border-top: 1px solid var(--rule); color: var(--soft); }
+footer.wrap { max-width: none; padding-top: 1.5rem; padding-bottom: 3rem; }
+footer p { max-width: 63rem; margin: 0 auto; }
+
+@media (max-width: 40rem) {
+  body { font-size: 1.0625rem; }
+  .wrap { padding: 0 1.1rem; }
+  header.wrap { padding-top: 2rem; }
+  .track { height: 2.7rem; }
+  .key { font-size: .95rem; gap: 0 1rem; }
+  .facts td, .facts th { padding: .45rem .5rem .45rem 0; }
+}
+@media (max-height: 30rem) { .share { position: static; } }
+@media (prefers-reduced-motion: reduce) { .seg, .price, .scale .tag { transition: none; } }
+</style>
+</head>
+<body>
+<header class="wrap">
+  <h1>What is one share of Square Pharma worth?</h1>
+  <p>A share is worth the cash the company will make, counted in today's money, plus what it already owns. Move the sliders to try your own view of the future.</p>
+</header>
+
+<main>
+<div>
+<div class="share">
+  <div class="wrap">
+    <div class="answer"><output id="value" aria-live="polite"></output><span id="verdict"></span></div>
+    <div class="track" id="track" role="img">
+      <div class="seg forecast"></div><div class="seg later"></div><div class="seg owned"></div>
+      <div class="price"></div>
+    </div>
+    <div class="scale" id="scale" aria-hidden="true"></div>
+    <ul class="key">
+      <li><i style="background:var(--forecast)"></i>Cash made by 2036</li>
+      <li><i style="background:var(--later)"></i>Cash made after that</li>
+      <li><i style="background:var(--owned)"></i>Cash and investments it has now</li>
+    </ul>
+  </div>
+</div>
+
+<div class="wrap bench">
+  <div class="presets" id="presets"><span>Start from</span></div>
+  <div class="controls" id="controls"></div>
+</div>
+</div>
+
+<div class="wrap">
+<section>
+  <h2>What the market price is saying</h2>
+  <p>Leave every slider where you put it and change just one. This is how far it must go for the model to match the actual price of <span class="p"></span>.</p>
+  <ul class="asks" id="asks"></ul>
+</section>
+
+<section>
+  <h2>Why cash in 2036 counts for less</h2>
+  <p>The full height of each bar is the cash Square makes that year. The solid part is what that cash is worth today. The further away it is, the more it shrinks.</p>
+  <div class="years" id="years"></div>
+  <details><summary>Show the yearly numbers</summary><div class="scroll"><table id="table"></table></div></details>
+</section>
+
+<section>
+  <h2>How the number is built</h2>
+  <ol class="steps" id="steps"></ol>
+</section>
+
+<section>
+  <h2>What is fact and what is a guess</h2>
+  <div class="scroll"><table class="facts">
+    <thead><tr><th>Input</th><th>Base case</th><th>Where it comes from</th></tr></thead>
+    <tbody>
+      <tr><td>Last year's sales</td><td>৳86.1 billion</td><td>Fact. Year to June 2026, from <a href="https://stockanalysis.com/quote/dse/SQURPHARMA/financials">StockAnalysis</a></td></tr>
+      <tr><td>Cash and investments</td><td>৳121 a share</td><td>Fact. Unaudited balance sheet at 30 September 2026, from the <a href="https://www.squarepharma.com.bd/SPL%201st%20QTR%20Report%202026-27.pdf">company's quarterly report</a></td></tr>
+      <tr><td>Government bond yield</td><td>8.28%</td><td>Fact. <a href="https://www.bb.org.bd/mediaroom/press_release/press/pr14380_20261111.pdf">Bangladesh Bank auction</a>, 10 November 2026</td></tr>
+      <tr><td>Extra return for Bangladesh shares</td><td>11.35%</td><td>An estimate by <a href="https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/ctryprem.html">Aswath Damodaran, NYU</a>, January 2026</td></tr>
+      <tr><td>Discount rate</td><td>14.96%</td><td>8.28% less 4.67% for government default risk, plus 11.35%. Assumes Square is as risky as the average share, which is a guess</td></tr>
+      <tr><td>Growth, profit margin, spending</td><td>See sliders</td><td>Guesses, set by looking at the last five years</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2>Where this could be wrong</h2>
+  <ul class="limits">
+    <li>Sales grew only 4% in the latest quarter. If that continues, the base case is too hopeful.</li>
+    <li>The company may keep its cash instead of paying it out. The "cash that counts" slider shows how much that matters.</li>
+    <li>Square owns parts of Square Textiles, Square Fashions and Square Hospitals. They are counted at the value in its accounts, which may not be what they would sell for.</li>
+    <li>Changes to drug patent rules for Bangladesh are not in the model.</li>
+  </ul>
+</section>
+</div>
+</main>
+
+<footer class="wrap"><p>Made for learning. This is not investment advice. The <a href="https://github.com/RafinTanzim/DCF-Engine">code, data and method are on GitHub</a>.</p></footer>
+
+<script src="data.js"></script>
+<script src="model.js"></script>
+<script>
+const $ = (s) => document.querySelector(s);
+const taka = (x, places = 0) => (x < 0 ? "−" : "") + "৳" + Math.abs(x).toLocaleString("en-US", { minimumFractionDigits: places, maximumFractionDigits: places });
+const pct = (x, places = 1) => (x < 0 ? "−" : "") + Math.abs(x * 100).toFixed(places) + "%";
+const billion = (x) => taka(x / 1000, 1) + " billion";
+
+const CONTROLS = [
+  { key: "growth", name: "Sales growth, yearly average", min: -.08, max: .06, step: .0025, show: (r) => pct(r.growth), hint: "The last four years averaged 10.6%. The latest quarter was 4%." },
+  { key: "margin", name: "Profit kept from each ৳100 of sales", min: -.1, max: .06, step: .0025, show: (r) => taka(r.margin * 100, 1), hint: "Before tax. It was ৳26.7 last year." },
+  { key: "wacc", name: "Discount rate", min: -.04, max: .06, step: .0025, show: (r) => pct(r.wacc), hint: "The yearly return you would want for taking this risk. Higher makes future cash worth less." },
+  { key: "terminalGrowth", name: "Growth after 2036", min: -.035, max: .025, step: .0025, show: (r) => pct(r.terminalGrowth), hint: "Prices in Bangladesh rose 8% in the year to November 2026." },
+  { key: "capex", name: "Spending on plant and machines", min: -.02, max: .04, step: .0025, show: (r, c) => pct(DATA.forecast.reduce((t, y) => t + y.capex_pct, 0) / DATA.forecast.length + c.capex) + " of sales", hint: "Last year was unusually high, at 12.3% of sales." },
+  { key: "cash", name: "Cash and investments that count", min: .2, max: 1, step: .05, show: (r, c) => pct(c.cash, 0), hint: "Lower this if you doubt shareholders will ever receive it all." },
+];
+const PRESETS = DATA.scenarios.map((s) => ({
+  name: { Bear: "Cautious case", Base: "Base case", Bull: "Hopeful case" }[s.scenario] || s.scenario,
+  change: { growth: s.growth_shift, margin: s.margin_shift, capex: s.capex_shift, wacc: s.wacc_shift, terminalGrowth: s.terminal_growth_shift, cash: 1 },
+}));
+let change = { ...NO_CHANGE };
+
+for (const p of PRESETS) {
+  const b = document.createElement("button");
+  b.type = "button"; b.textContent = p.name;
+  b.onclick = () => { change = { ...p.change }; draw(); };
+  p.button = b; $("#presets").append(b);
+}
+for (const c of CONTROLS) {
+  const el = document.createElement("div");
+  el.className = "control";
+  el.innerHTML = `<label for="${c.key}"><span>${c.name}</span><output for="${c.key}"></output></label>
+    <input id="${c.key}" type="range" min="${c.min}" max="${c.max}" step="${c.step}" aria-describedby="${c.key}-hint">
+    <small id="${c.key}-hint">${c.hint}</small>`;
+  c.input = el.querySelector("input"); c.out = el.querySelector("output");
+  c.input.oninput = () => { change[c.key] = +c.input.value; draw(); };
+  $("#controls").append(el);
+}
+document.querySelectorAll(".p").forEach((e) => (e.textContent = taka(DATA.price, 2)));
+
+function drawBar(r) {
+  const max = Math.max(500, Math.ceil(r.perShare * 1.04 / 100) * 100), at = (x) => (x / max) * 100;
+  $("#value").textContent = taka(r.perShare);
+  const gap = r.perShare - DATA.price;
+  $("#verdict").textContent = Math.abs(gap) < .5 ? `the same as the ${taka(DATA.price, 2)} it traded at on ${DATA.priceDate}`
+    : `${taka(Math.abs(gap))} ${gap > 0 ? "above" : "below"} the ${taka(DATA.price, 2)} it traded at on ${DATA.priceDate}`;
+  let left = 0;
+  for (const k of ["forecast", "later", "owned"]) {
+    const seg = $(".seg." + k), width = Math.max(0, r.parts[k]);
+    seg.style.left = `calc(${at(left)}% + ${left ? 2 : 0}px)`;
+    seg.style.width = `calc(${at(width)}% - ${left ? 2 : 0}px)`;
+    seg.textContent = at(width) > 8 ? taka(r.parts[k]) : "";
+    left += width;
+  }
+  $(".price").style.left = `calc(${at(DATA.price)}% - 1.5px)`;
+  $("#track").setAttribute("aria-label", `One share: ${taka(r.parts.forecast)} from cash made by 2036, ${taka(r.parts.later)} from cash after that, ${taka(r.parts.owned)} from cash and investments held now. Market price ${taka(DATA.price, 2)}.`);
+  const ticks = [];
+  for (let t = 0; t < max; t += max > 1000 ? 500 : 100) if (t === 0 || Math.abs(at(t) - at(DATA.price)) > (innerWidth < 640 ? 24 : 12)) ticks.push(`<span style="left:${at(t)}%">${taka(t)}</span>`);
+  $("#scale").innerHTML = ticks.join("") + `<span class="tag" style="left:${at(DATA.price)}%">Market price</span>`;
+}
+
+function drawAsks() {
+  const now = valueShare(DATA, change).perShare;
+  const solve = (k, lo, hi) => solveFor(DATA, change, k, DATA.price, lo, hi);
+  const g = solve("growth", -.5, .5), w = solve("wacc", change.terminalGrowth + DATA.terminalGrowth - DATA.wacc + .005, 1), c = solve("cash", 0, 1);
+  const lines = [];
+  if (g === null) lines.push("No rate of sales growth would do it on its own.");
+  else {
+    const avg = valueShare(DATA, { ...change, growth: g }).growth;
+    lines.push(avg < 0 ? `Sales would have to <b>shrink ${pct(-avg)} a year</b> for ten years.` : `Sales would have to grow <b>${pct(avg)} a year</b> for ten years.`);
+  }
+  lines.push(w === null ? "No discount rate would do it on its own." : `The discount rate would have to be <b>${pct(DATA.wacc + w)}</b>.`);
+  lines.push(c === null ? (now < DATA.price ? "Counting all the cash and investments would still not be enough." : "Even counting none of the cash and investments, the shares would be worth more than the price.")
+    : `Only <b>${pct(c, 0)}</b> of the cash and investments would count.`);
+  $("#asks").innerHTML = lines.map((l) => `<li>${l}</li>`).join("");
+}
+
+function drawYears(r) {
+  const W = innerWidth < 640 ? 420 : 960, H = innerWidth < 640 ? 270 : 300, base = H - 28, top = 26;
+  const peak = Math.max(...r.years.map((y) => y.fcff), 1), step = W / r.years.length;
+  const h = (x) => (Math.max(0, x) / peak) * (base - top), bw = Math.min(40, step * .6);
+  const bar = (x, v, fill, op) => {
+    const t = base - h(v), q = Math.min(4, h(v));
+    return `<path d="M${x},${base}V${t + q}Q${x},${t} ${x + q},${t}H${x + bw - q}Q${x + bw},${t} ${x + bw},${t + q}V${base}Z" fill="${fill}" ${op ? `fill-opacity="${op}"` : ""}/>`;
+  };
+  $("#years").innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="group" aria-label="Cash made each year and what it is worth today, in billion taka">` +
+    r.years.map((y, i) => {
+      const x = i * step + (step - bw) / 2, label = i === 0 || i === r.years.length - 1;
+      return `<g tabindex="0" data-i="${i}" role="img" aria-label="Year to June ${y.year}: makes ${billion(y.fcff)}, worth ${billion(y.present)} today">
+        <rect class="hit" x="${i * step}" y="0" width="${step}" height="${base}"/>
+        ${bar(x, y.fcff, "var(--later)", .38)}${bar(x, y.present, "var(--forecast)")}
+        ${label ? `<text class="val" x="${i ? x + bw : x}" y="${base - h(y.fcff) - 8}" text-anchor="${i ? "end" : "start"}">${taka(y.fcff / 1000, 1)} bn</text>` : ""}
+        <text x="${x + bw / 2}" y="${H - 6}" text-anchor="middle">${W < 500 && i % 3 ? "" : y.year}</text></g>`;
+    }).join("") + `<line x1="0" x2="${W}" y1="${base}" y2="${base}" stroke="var(--rule)"/></svg><div class="tip" hidden></div>`;
+  const tip = $("#years .tip");
+  $("#years").querySelectorAll("g").forEach((el) => {
+    const y = r.years[el.dataset.i], mid = ((+el.dataset.i + .5) / r.years.length) * 100;
+    const show = () => {
+      tip.innerHTML = `<b>Year to June ${y.year}</b>Makes ${billion(y.fcff)}<br>Worth ${billion(y.present)} today` + (y.counted < 1 ? `<br>Only the last ${pct(y.counted, 0)} of the year counts, because earlier cash is already in the bank` : "");
+      tip.style.left = `clamp(7.5rem, ${mid}%, calc(100% - 7.5rem))`; tip.hidden = false;
+    };
+    el.onpointerenter = el.onfocus = show;
+    el.onpointerleave = el.onblur = () => (tip.hidden = true);
+  });
+  const n = (x) => (x < 0 ? "−" : "") + Math.abs(x / 1000).toFixed(1);
+  $("#table").innerHTML = `<thead><tr><th>Year to June</th><th>Sales</th><th>Profit before tax</th><th>Cash made</th><th>Worth today</th></tr></thead><tbody>` +
+    r.years.map((y) => `<tr><td>${y.year}</td><td>${n(y.revenue)}</td><td>${n(y.ebit)}</td><td>${n(y.fcff)}</td><td>${n(y.present)}</td></tr>`).join("") +
+    `</tbody><caption style="caption-side:bottom;text-align:left;padding-top:.5rem;color:var(--soft)">Billion taka. Profit is from operations, before interest income.</caption>`;
+}
+
+function drawSteps(r) {
+  const p = r.parts, last = r.years[r.years.length - 1];
+  $("#steps").innerHTML = [
+    `<b>Estimate the cash.</b> Take each year's sales, keep the profit, pay the tax, then take off what is spent on plant and stock. By 2036 that leaves ${billion(last.fcff)} a year.`,
+    `<b>Shrink it to today's money.</b> At ${pct(r.wacc)} a year, ৳100 arriving in ten years is worth ${taka(100 / Math.pow(1 + r.wacc, 10))} now. The first ten years come to ${taka(p.forecast)} a share, and everything after that to ${taka(p.later)}.`,
+    `<b>Add what Square already owns.</b> Cash, bonds, listed shares and stakes in sister companies, less the ৳13 dividend declared in December 2026 and small debts, add ${taka(p.owned)}.`,
+    `<b>Add them up.</b> ${taka(p.forecast)} + ${taka(p.later)} + ${taka(p.owned)} = ${taka(r.perShare)} a share${Math.round(p.forecast) + Math.round(p.later) + Math.round(p.owned) === Math.round(r.perShare) ? "" : ", after rounding"}.`,
+  ].map((s) => `<li>${s}</li>`).join("");
+}
+
+function draw() {
+  const r = valueShare(DATA, change);
+  for (const c of CONTROLS) { c.input.value = change[c.key]; c.input.style.setProperty("--fill", ((change[c.key] - c.min) / (c.max - c.min)) * 100 + "%"); c.out.textContent = c.show(r, change); c.input.setAttribute("aria-valuetext", c.out.textContent); }
+  for (const p of PRESETS) p.button.setAttribute("aria-pressed", String(Object.keys(p.change).every((k) => Math.abs(p.change[k] - change[k]) < 1e-9)));
+  drawBar(r); drawAsks(); drawYears(r); drawSteps(r);
+}
+draw();
+let wide = innerWidth < 640;
+addEventListener("resize", () => { if (wide !== innerWidth < 640) { wide = innerWidth < 640; draw(); } });
+</script>
+</body>
+</html>
