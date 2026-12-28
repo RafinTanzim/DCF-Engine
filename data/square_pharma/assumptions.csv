@@ -1,0 +1,19 @@
+key,value,type,note
+company,Square Pharmaceuticals PLC,fact,Dhaka Stock Exchange
+ticker,DSE: SQURPHARMA,fact,
+currency,BDT,fact,
+unit,million,fact,All money figures in BDT million; 10 million = 1 crore
+fiscal_year_end,2026-06-30,fact,Last audited year (FY26)
+balance_sheet_date,2026-09-30,fact,Latest quarterly balance sheet (unaudited)
+valuation_date,2026-12-21,fact,Date of the share price
+share_price,211.20,fact,BDT per share on 21 Dec 2026 (source 6)
+shares_outstanding,886.451,fact,Million shares (source 2)
+government_yield,0.0828,fact,Average yield at the 10 Nov 2026 re-issue of the 10-year treasury bond with 5.86 years left (source 3)
+sovereign_default_spread,0.0467,fact,Moody's B2 spread for Bangladesh in January 2026 (source 4)
+equity_risk_premium,0.1135,fact,Total equity risk premium for Bangladesh in January 2026 (source 4)
+beta,1.0,judgement,Published 5-year beta is 0.10 which would imply almost no risk; treated as an average-risk share instead
+pre_tax_cost_of_debt,0.12,judgement,Hardly matters: the company has almost no debt
+marginal_tax_rate,0.225,fact,Listed company rate for FY27 (source 5)
+debt_weight,0.0,fact,Loans of BDT 100 million against a market value near BDT 187 billion
+terminal_growth,0.055,judgement,Below both current inflation (7.97%) and the bond yield
+terminal_ronic,0.18,judgement,Return on new investment after the forecast; below the return earned today
