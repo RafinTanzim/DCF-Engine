@@ -1,0 +1,4 @@
+scenario,growth_shift,margin_shift,capex_shift,wacc_shift,terminal_growth_shift
+Bear,-0.03,-0.04,0.01,0.015,-0.01
+Base,0,0,0,0,0
+Bull,0.02,0.02,-0.005,-0.01,0.005

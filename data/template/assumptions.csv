@@ -1,0 +1,19 @@
+key,value,type,note
+company,Example Ltd,made up,Copy this folder and replace every value
+ticker,EXAMPLE,made up,
+currency,BDT,made up,
+unit,million,made up,Use the same unit for all money and share counts
+fiscal_year_end,2025-12-31,made up,End of the last year in historicals.csv
+balance_sheet_date,2025-12-31,made up,Date of the figures in bridge.csv
+valuation_date,2025-12-31,made up,Date of the share price
+share_price,10,made up,Per share
+shares_outstanding,100,made up,
+government_yield,0.10,made up,Local currency 10-year yield
+sovereign_default_spread,0.04,made up,Set to 0 if the yield has no default risk in it
+equity_risk_premium,0.09,made up,Total premium including country risk
+beta,1.0,made up,
+pre_tax_cost_of_debt,0.12,made up,
+marginal_tax_rate,0.25,made up,
+debt_weight,0.0,made up,Debt / (debt + market value of equity)
+terminal_growth,0.05,made up,
+terminal_ronic,0.25,made up,Return on new investment after the forecast
