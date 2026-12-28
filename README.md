@@ -4,6 +4,8 @@ A small Python tool that values a company from a folder of CSV files. It estimat
 
 The worked example is **Square Pharmaceuticals PLC**, listed on the Dhaka Stock Exchange.
 
+**[Try it in your browser](https://rafintanzim.github.io/DCF-Engine/)**: move the sliders and watch the value change.
+
 ## Result: Square Pharmaceuticals, 21 December 2026
 
 | Scenario | Discount rate | Long-run growth | Value per share | Against the BDT 211.20 price |
@@ -45,6 +47,8 @@ python -m pytest
 | `scenarios.csv` | Changes to the base case for each scenario |
 
 Percentages are decimals, so 8% is `0.08`. If a file has a gap or a wrong value, the tool stops and says where. It suits ordinary operating companies, not banks or insurers, whose debt is part of their business.
+
+The web page in `docs` shows Square Pharmaceuticals only. After changing its inputs, run `python -m dcf_engine.site data/square_pharma` to update the page.
 
 ## How it works
 
